@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semangat Ya 🐱</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #fff6cc);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      max-width: 380px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    p { color: #555; margin-bottom: 16px; }
+    img { width: 100%; border-radius: 16px; margin-bottom: 16px; }
+    button {
+      background: #ff7aa2;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 6px 0;
+    }
+    .music-btn { background:#6c63ff; }
+    .quote {
+      margin-top: 16px;
+      font-style: italic;
+      color: #ff7aa2;
+      min-height: 40px;
+    }
+    footer {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hai kamu 🐾</h1>
+    <p>Kalau hari ini capek, kucing ini mau nemenin kamu dulu ya 🤍</p>
+
+    <img id="catImage" src="https://cataas.com/cat/cute" alt="Kucing Lucu" />
+
+    <!-- AUDIO INSTRUMENTAL (MP3) -->
+    <!-- AUDIO INSTRUMENTAL (DIRECT LINK MP3) -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2f3a1f8d63.mp3?filename=romantic-piano-112191.mp3" type="audio/mpeg">
+      Browser kamu tidak mendukung audio.
+    </audio>
+
+    <button class="music-btn" onclick="playMusic()">🎹 Putar Musik Instrumental</button>
+    <button onclick="newCat()">Klik kalau mau senyum 😺</button>
+
+    <div class="quote" id="quote">"Pelan-pelan aja, kamu udah hebat sampai sejauh ini."</div>
+
+    <footer>— Dari seseorang yang peduli 🐱</footer>
+  </div>
+
+  <script>
+    const quotes = [
+      "Besok kamu pasti lebih kuat 💪💖",
+      "Capek itu tanda kamu berusaha, istirahat ya malam ini 🤍",
+      "Hari boleh berat, tapi kamu tetap berharga 🐾",
+      "Kalau lelah, jangan lupa senyum dikit 😺",
+      "Kucing ini percaya kamu bisa melewati hari ini ✨"
+    ];
+
+    function newCat() {
+      const img = document.getElementById('catImage');
+      img.src = `https://cataas.com/cat/cute?${Date.now()}`;
+      const quote = document.getElementById('quote');
+      const random = Math.floor(Math.random() * quotes.length);
+      quote.textContent = `\"${quotes[random]}\"`;
+    }
+
+    function playMusic(){
+      const music = document.getElementById('bgMusic');
+      music.volume = 0.4; // lembut
+      music.play();
+    }
+  </script>
+</body>
+</html>
